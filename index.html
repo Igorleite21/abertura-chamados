@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Chamados de T.I.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Registro de Chamados de T.I.</h1>
+
+        <form id="form-chamado">
+            <h2>Novo Chamado</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="solicitante">Solicitante:</label>
+                    <input type="text" id="solicitante" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="departamento">Departamento:</label>
+                    <select id="departamento" required>
+                        <option value="">Selecione...</option>
+                        <option value="Vendas">Vendas</option>
+                        <option value="ADM">ADM</option>
+                        <option value="Diretoria">Diretoria</option>
+                        <option value="Superintendencia">Superintendência</option>
+                        <option value="VIP">VIP</option>
+                        <option value="CEO">CEO</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo">Tipo:</label>
+                    <select id="tipo" required>
+                        <option value="">Selecione...</option>
+                        </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoria">Categoria:</label>
+                    <select id="categoria" required>
+                         <option value="">Selecione o Tipo primeiro...</option>
+                         </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subcategoria">Sub-categoria:</label>
+                    <select id="subcategoria">
+                        <option value="">Selecione a Categoria primeiro...</option>
+                        </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="descricao">Descrição do Atendimento:</label>
+                <textarea id="descricao" rows="5" required></textarea>
+            </div>
+
+            <button type="submit">Salvar Chamado</button>
+        </form>
+
+        <div class="relatorios-section">
+            <h2>Relatórios e Histórico</h2>
+            <div class="filtros">
+                <label for="mes">Mês:</label>
+                <select id="mes">
+                    <option value="1">Janeiro</option>
+                    <option value="2">Fevereiro</option>
+                    <option value="3">Março</option>
+                    <option value="4">Abril</option>
+                    <option value="5">Maio</option>
+                    <option value="6">Junho</option>
+                    <option value="7">Julho</option>
+                    <option value="8">Agosto</option>
+                    <option value="9">Setembro</option>
+                    <option value="10">Outubro</option>
+                    <option value="11">Novembro</option>
+                    <option value="12">Dezembro</option>
+                </select>
+
+                <label for="ano">Ano:</label>
+                <input type="number" id="ano" value="2025">
+
+                <button id="btn-buscar">Buscar Chamados</button>
+            </div>
+
+            <div class="export-buttons">
+                <button id="btn-export-csv">Exportar para CSV</button>
+                <button id="btn-export-pdf">Exportar para PDF</button>
+            </div>
+
+            <div class="table-container">
+                <table id="tabela-chamados">
+                    <thead>
+                        <tr>
+                            <th>Ticket</th>
+                            <th>Data</th>
+                            <th>Solicitante</th>
+                            <th>Departamento</th>
+                            <th>Tipo</th>
+                            <th>Categoria</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-tabela">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
