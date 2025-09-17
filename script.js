@@ -1,4 +1,10 @@
 // --- Categorias ---
+
+importar { createClient } de '@supabase/supabase-js'   
+
+const supabaseUrl = 'https://kmsfykyehzoeyqdmnzjh.supabase.co' 
+const supabaseKey = processo . env . SUPABASE_KEY
+const supabase = createClient ( supabaseUrl , supabaseKey ) 
     const categoriasDados = {
       "Incidente": {
         "Hardware": ["Computador", "Impressora", "Rede", "Telefonia"],
